@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mini Blog d'Audrey</title>
+
+<!-- Intégration d'icônes modernes (Font Awesome) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+<!-- Styles CSS -->
+<style>
+  body {
+    font-family: 'Arial', sans-serif;
+    background: #f0f8ff;
+    margin: 0;
+    padding: 0;
+    color: #333;
+  }
+
+  header {
+    background-color: #ff69b4;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Logo */
+  .logo {
+    width: 50px;
+    height: 50px;
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  /* Titre avec animation */
+  h1 {
+    display: inline-block;
+    margin-left: 10px;
+    font-size: 2em;
+    color: white;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+
+  /* Zone d'écriture */
+.main {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 10px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Formulaire d'ajout de message */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+  padding: 10px;
+  font-size: 1em;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+button {
+  background-color: #ff69b4;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1em;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background-color: #ff85c1;
+}
+
+/* Zone des publications */
+.posts {
+  margin-top: 20px;
+}
+
+.post {
+  background: #f9f9f9;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Icônes modernes */
+.icon {
+  margin-right: 8px;
+  color: #ff69b4;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <!-- Logo (simple cercle avec une icône) -->
+  <div class="logo" style="background: white; border-radius: 50%; display: inline-block; padding: 5px;">
+    <i class="fas fa-pen-nib" style="font-size:24px; color:#ff69b4;"></i>
+  </div>
+  <h1><i class="fas fa-blog icon"></i> Mini Blog d'Audrey</h1>
+</header>
+
+<div class="main">
+  <!-- Formulaire pour écrire un message -->
+  <form id="postForm">
+    <textarea id="message" placeholder="Écris ton message ici..."></textarea>
+    <button type="submit"><i class="fas fa-paper-plane icon"></i> Publier</button>
+  </form>
+
+  <!-- Zone pour afficher les messages -->
+  <div class="posts" id="posts"></div>
+</div>
+
+<!-- Script JavaScript pour gérer la publication -->
+<script>
+  const form = document.getElementById('postForm');
+  const postsContainer = document.getElementById('posts');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const message = document.getElementById('message').value.trim();
+    if (message !== '') {
+      const postDiv = document.createElement('div');
+      postDiv.className = 'post';
+      postDiv.innerHTML = `<p>${message}</p>`;
+      postsContainer.insertBefore(postDiv, postsContainer.firstChild);
+      document.getElementById('message').value = '';
+    }
+  });
+</script>
+
+</body>
+</html>
